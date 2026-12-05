@@ -115,7 +115,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
     <h2>History</h2>
     <ul class="hist" id="hist"><li class="count">Nothing yet</li></ul>
   </div>
-  <p class="note">Star ratings are approximate: the 5★ and 4.5★ clubs follow the FC 27 launch ratings, the rest are estimates. Crests load from the internet; if one fails, a badge with initials is shown instead.</p>
+  <p class="note">Club star ratings follow the full FC 27 team list (updated December 2026), with leagues set to the 2026/27 season. Inter, Milan and Atalanta appear under their in-game names. National-team stars are estimates. Crests load from the internet; if one fails, a badge with initials is shown instead.</p>
 </div>
 
 <script>
@@ -125,28 +125,67 @@ const FLAG = c => "https://flagcdn.com/w160/"+c+".png";
 // league: [key, name, flag, emblem code, clubs: [name, football-data id, stars]]
 const LEAGUES = [
  ["PL","Premier League","gb-eng","PL",[
-  ["Manchester City",65,5],["Arsenal",57,5],["Liverpool",64,5],["Chelsea",61,4.5],["Manchester United",66,4.5],["Tottenham Hotspur",73,4.5],["Aston Villa",58,4.5],["Newcastle United",67,4.5],
-  ["Brighton",397,4],["Nottingham Forest",351,4],["Crystal Palace",354,4],["West Ham",563,4],["Bournemouth",1044,4],["Brentford",402,4],["Fulham",63,4],["Everton",62,4],
-  ["Wolverhampton",76,3.5],["Leeds United",341,3.5],["Sunderland",71,3.5],["Burnley",328,3.5]]],
+  ["Manchester City",65,5],["Arsenal",57,5],["Liverpool",64,5],["Manchester United",66,5],["Chelsea",61,5],["Newcastle United",67,5],["Tottenham Hotspur",73,5],
+  ["Brentford",402,4.5],["Nottingham Forest",351,4.5],["Aston Villa",58,4.5],["Bournemouth",1044,4.5],["Crystal Palace",354,4.5],["Brighton",397,4.5],["Everton",62,4.5],["Leeds United",341,4.5],["Sunderland",71,4.5],
+  ["Fulham",63,4],["Coventry City",null,4],["Ipswich Town",349,3.5],["Hull City",null,3.5]]],
+ ["ELC","Championship","gb-eng","ELC",[
+  ["West Ham",563,4.5],["Wolverhampton",76,4],["Burnley",328,4],["Southampton",340,4],
+  ["Sheffield United",356,3.5],["Leicester City",338,3.5],["Middlesbrough",343,3.5],["Norwich City",68,3.5],["West Bromwich",74,3.5],["Wrexham",null,3.5],["Derby County",342,3.5],["Bristol City",387,3.5],
+  ["Watford",346,3.5],["Stoke City",70,3.5],["Swansea City",72,3.5],["Millwall",384,3.5],["Birmingham City",332,3.5],["QPR",69,3.5],["Portsmouth",null,3.5],["Charlton Athletic",348,3.5],["Preston North End",1081,3.5],["Blackburn Rovers",59,3]]],
  ["PD","LALIGA","es","PD",[
-  ["Real Madrid",86,5],["FC Barcelona",81,5],["Atlético Madrid",78,5],["Athletic Club",77,4],["Villarreal",94,4],["Real Betis",90,4],["Real Sociedad",92,4],
-  ["Sevilla",559,3.5],["Girona",298,3.5],["Valencia",95,3.5],["Celta Vigo",558,3.5],["Osasuna",79,3.5],["Mallorca",89,3.5],["Rayo Vallecano",87,3.5],["Getafe",82,3.5],["Espanyol",80,3.5],["Alavés",263,3]]],
+  ["Real Madrid",86,5],["FC Barcelona",81,5],["Atlético Madrid",78,5],
+  ["Athletic Club",77,4.5],["Deportivo La Coruña",560,4.5],["Real Betis",90,4.5],["Villarreal",94,4.5],["Celta Vigo",558,4.5],["Real Sociedad",92,4.5],["Espanyol",80,4.5],["Rayo Vallecano",87,4.5],
+  ["Osasuna",79,4],["Alavés",263,4],["Getafe",82,4],["Sevilla",559,4],["Valencia",95,4],
+  ["Málaga",84,3.5],["Elche",285,3.5],["Levante",88,3.5],["Racing Santander",null,3.5]]],
  ["BL1","Bundesliga","de","BL1",[
-  ["Bayern München",5,5],["Borussia Dortmund",4,4.5],["Bayer Leverkusen",3,4.5],["RB Leipzig",721,4],["Eintracht Frankfurt",19,4],["VfB Stuttgart",10,4],
-  ["VfL Wolfsburg",11,3.5],["Borussia M'gladbach",18,3.5],["SC Freiburg",17,3.5],["TSG Hoffenheim",2,3.5],["Werder Bremen",12,3.5],["Mainz 05",15,3.5],["Union Berlin",28,3.5],
-  ["FC Augsburg",16,3],["1. FC Köln",1,3],["Hamburger SV",7,3],["St. Pauli",20,3]]],
+  ["Bayern München",5,5],["Borussia Dortmund",4,5],["Bayer Leverkusen",3,5],
+  ["Mainz 05",15,4.5],["VfB Stuttgart",10,4.5],["RB Leipzig",721,4.5],["SC Freiburg",17,4.5],["TSG Hoffenheim",2,4.5],
+  ["Eintracht Frankfurt",19,4],["FC Augsburg",16,4],["Werder Bremen",12,4],["Borussia M'gladbach",18,4],["Schalke 04",6,4],
+  ["1. FC Köln",1,3.5],["Union Berlin",28,3.5],["Hamburger SV",7,3.5],["SV Elversberg",null,3.5],["SC Paderborn",null,3.5]]],
  ["SA","Serie A","it","SA",[
-  ["Inter",108,4.5],["Napoli",113,4.5],["Juventus",109,4.5],["Roma",100,4.5],["Milan",98,4.5],["Atalanta",102,4],["Lazio",110,4],["Como",7397,4],["Bologna",103,4],["Fiorentina",99,4],
-  ["Torino",586,3.5],["Udinese",115,3.5],["Genoa",107,3.5],["Sassuolo",471,3.5],["Parma",112,3],["Cagliari",104,3],["Hellas Verona",450,3],["Lecce",5890,3]]],
+  ["Lombardia FC (Inter)",108,5],["Napoli",113,5],["Roma",100,5],
+  ["Milano FC (Milan)",98,4.5],["Como",7397,4.5],["Bergamo Calcio (Atalanta)",102,4.5],["Juventus",109,4.5],["Lazio",110,4.5],
+  ["Bologna",103,4],["Torino",586,4],["Sassuolo",471,4],["Fiorentina",99,4],["Cagliari",104,4],
+  ["Genoa",107,3.5],["Frosinone",null,3.5],["Venezia",null,3.5],["Monza",null,3.5],["Parma",112,3.5],["Lecce",5890,3]]],
  ["FL1","Ligue 1","fr","FL1",[
-  ["Paris Saint-Germain",524,5],["Marseille",516,4],["Monaco",548,4],["Lyon",523,4],["Lille",521,4],
-  ["Nice",522,3.5],["Lens",546,3.5],["Rennes",529,3.5],["Strasbourg",576,3.5],["Nantes",543,3],["Toulouse",511,3],["Brest",512,3],["Paris FC",1045,3]]],
- ["DED","Eredivisie","nl","DED",[["PSV",674,4],["Ajax",678,3.5],["Feyenoord",675,3.5],["AZ Alkmaar",682,3.5],["FC Twente",666,3]]],
- ["PPL","Liga Portugal","pt","PPL",[["Benfica",1903,4],["Sporting CP",498,4],["FC Porto",503,4],["SC Braga",5613,3.5]]],
- ["TSL","Süper Lig","tr",null,[["Galatasaray",610,4],["Fenerbahçe",611,4],["Beşiktaş",null,3.5]]],
- ["SPL","Saudi Pro League","sa",null,[["Al Hilal",null,4],["Al Nassr",null,4],["Al Ittihad",null,4],["Al Ahli",null,4],["Al Qadsiah",null,3.5]]],
- ["SCO","Scottish Premiership","gb-sct",null,[["Celtic",732,3.5],["Rangers",738,3]]],
- ["MLS","MLS","us",null,[["Inter Miami",null,3.5],["LAFC",null,3.5],["LA Galaxy",null,3]]]
+  ["Paris Saint-Germain",524,5],["Rennes",529,4.5],["Lille",521,4.5],
+  ["Monaco",548,4],["Lyon",523,4],["Paris FC",1045,4],["Lens",546,4],["Marseille",516,4],["Brest",512,4],["Nice",522,4],["Strasbourg",576,4],
+  ["Angers",532,3.5],["Lorient",525,3.5],["Auxerre",519,3.5],["Le Havre",533,3.5],["Toulouse",511,3.5],["Troyes",null,3.5],["Le Mans",null,3]]],
+ ["DED","Eredivisie","nl","DED",[
+  ["PSV",674,4.5],["Ajax",678,4],["Feyenoord",675,4],["AZ Alkmaar",682,4],["NEC Nijmegen",null,3.5],["FC Twente",666,3.5],["FC Utrecht",676,3.5],
+  ["Go Ahead Eagles",null,3],["Fortuna Sittard",null,3],["Sparta Rotterdam",null,3],["Heerenveen",null,3],["FC Groningen",null,3],["PEC Zwolle",null,3],["Excelsior",null,3]]],
+ ["PPL","Liga Portugal","pt","PPL",[
+  ["Benfica",1903,4.5],["FC Porto",503,4.5],["Sporting CP",498,4.5],["SC Braga",5613,4],
+  ["Famalicão",null,3.5],["Arouca",null,3.5],["Casa Pia",null,3.5],["Estoril Praia",null,3.5],["Gil Vicente",null,3.5],["Santa Clara",null,3.5],["Vitória SC",null,3.5],
+  ["Moreirense",null,3],["Rio Ave",null,3],["Estrela Amadora",null,3]]],
+ ["TSL","Süper Lig","tr",null,[
+  ["Galatasaray",610,5],["Fenerbahçe",611,4.5],["Trabzonspor",null,4.5],["Beşiktaş",null,4],
+  ["Başakşehir",null,3.5],["Kasımpaşa",null,3.5],["Konyaspor",null,3.5],["Samsunspor",null,3.5],
+  ["Göztepe",null,3],["Alanyaspor",null,3],["Gaziantep",null,3],["Kocaelispor",null,3],["Çaykur Rizespor",null,3],["Gençlerbirliği",null,3]]],
+ ["SPL","Saudi Pro League","sa",null,[
+  ["Al Nassr",null,4.5],["Al Hilal",null,4.5],["Al Ahli",null,4],["Al Qadsiah",null,4],["Al Ittihad",null,3.5],["Al Shabab",null,3.5],["Neom SC",null,3.5],
+  ["Al Ettifaq",null,3],["Al Taawoun",null,3],["Al Fateh",null,3],["Al Kholood",null,3],["Al Fayha",null,3],["Al Hazem",null,3]]],
+ ["MLS","MLS","us",null,[
+  ["Inter Miami",null,4],["LAFC",null,4],["Chicago Fire",null,4],["Vancouver Whitecaps",null,4],
+  ["Charlotte FC",null,3.5],["New York City FC",null,3.5],["Houston Dynamo",null,3.5],["New England",null,3.5],["Orlando City",null,3.5],["Philadelphia Union",null,3.5],["Portland Timbers",null,3.5],
+  ["Seattle Sounders",null,3.5],["Toronto FC",null,3.5],["FC Dallas",null,3.5],["Nashville SC",null,3.5],["Austin FC",null,3.5],["Columbus Crew",null,3.5],["D.C. United",null,3.5],["Minnesota United",null,3.5],["Real Salt Lake",null,3.5],["San Jose Earthquakes",null,3.5],
+  ["Atlanta United",null,3],["CF Montréal",null,3],["FC Cincinnati",null,3],["LA Galaxy",null,3],["New York Red Bulls",null,3],["San Diego FC",null,3],["St. Louis City",null,3],["Colorado Rapids",null,3],["Sporting KC",null,3]]],
+ ["ARG","Liga Profesional","ar",null,[
+  ["River Plate",null,4],["Boca Juniors",null,4],["Belgrano",null,4],["Estudiantes",null,4],["Vélez Sarsfield",null,4],
+  ["Independiente",null,3.5],["Racing Club",null,3.5],["Rosario Central",null,3.5],["Independiente Rivadavia",null,3.5],["Gimnasia La Plata",null,3.5],["Huracán",null,3.5],["San Lorenzo",null,3.5],
+  ["Argentinos Juniors",null,3.5],["Barracas Central",null,3.5],["Lanús",null,3.5],["Platense",null,3.5],["Sarmiento",null,3.5],["Talleres",null,3.5],
+  ["Atlético Tucumán",null,3],["Central Córdoba",null,3],["Defensa y Justicia",null,3],["Instituto",null,3],["Aldosivi",null,3],["Tigre",null,3],["Unión",null,3]]],
+ ["SCO","Scottish Premiership","gb-sct",null,[["Celtic",732,4],["Rangers",738,3.5],["Aberdeen",null,3],["Hearts",null,3],["Hibernian",null,3],["Motherwell",null,3],["Dundee United",null,3]]],
+ ["BEL","Belgian Pro League","be",null,[
+  ["KRC Genk",null,4],["Club Brugge",null,3.5],["Anderlecht",null,3.5],["Union Saint-Gilloise",null,3.5],["Standard Liège",null,3.5],["Sint-Truiden",null,3.5],
+  ["KAA Gent",null,3],["Westerlo",null,3],["Royal Antwerp",null,3],["KV Mechelen",null,3],["Charleroi",null,3],["OH Leuven",null,3],["Zulte Waregem",null,3]]],
+ ["DEN","Superliga","dk",null,[["FC København",null,3.5],["FC Midtjylland",null,3.5],["Aarhus GF",null,3.5],["Randers FC",null,3.5],["FC Nordsjælland",null,3.5],["Brøndby IF",null,3]]],
+ ["NOR","Eliteserien","no",null,[["Bodø/Glimt",null,3.5],["Rosenborg",null,3.5],["Viking FK",null,3.5],["SK Brann",null,3],["Molde FK",null,3]]],
+ ["SWE","Allsvenskan","se",null,[["Hammarby IF",null,3.5],["Malmö FF",null,3],["AIK",null,3],["Djurgårdens IF",null,3],["IFK Göteborg",null,3]]],
+ ["AUT","Austrian Bundesliga","at",null,[["RB Salzburg",null,3.5],["LASK",null,3.5],["Sturm Graz",null,3],["Rapid Wien",null,3],["Austria Wien",null,3]]],
+ ["SUI","Swiss Super League","ch",null,[["Young Boys",null,3.5],["FC Lugano",null,3.5],["FC St. Gallen",null,3.5],["FC Basel",null,3],["Servette FC",null,3]]],
+ ["POL","Ekstraklasa","pl",null,[["Lech Poznań",null,4],["Górnik Zabrze",null,3.5],["Widzew Łódź",null,3.5],["Raków Częstochowa",null,3.5],["Legia Warszawa",null,3],["Jagiellonia",null,3]]],
+ ["KOR","K League 1","kr",null,[["Ulsan HD",null,3.5],["Jeonbuk Hyundai",null,3],["FC Seoul",null,3]]]
 ];
 // national teams: [name, flag, stars]
 const NATS = [
@@ -201,6 +240,10 @@ function updPool(){const p=pool();$("pool").textContent = p.length ? `${p.length
 
 const cur=[null,null];
 const rnd = a => a[Math.floor(Math.random()*a.length)];
+// weighted pick: 4.5–5★ teams are ~2.7x as likely (about 40% instead of 20% with all clubs)
+const TOP_WEIGHT=2.7;
+function w(t){return t.s>=4.5?TOP_WEIGHT:1}
+function wpick(a){let r=Math.random()*a.reduce((x,t)=>x+w(t),0);for(const t of a){r-=w(t);if(r<0)return t}return a[a.length-1]}
 function show(i,t){
   $("l"+i).innerHTML = t.kind==="nat" ? `<span style="font-size:20px">🌍</span> National team` : leagueIcon(t,true)+" "+esc(t.lname);
   $("k"+i).innerHTML = img(t.srcs,t.n,t.flag?"flag":"");
@@ -212,7 +255,7 @@ function pick(i){
   const other = cur[1-i];
   if(st.diff && other) p = p.filter(t=>t!==other);
   if(st.fair && other){const same=p.filter(t=>t.s===other.s); if(same.length) p=same;}
-  return p.length ? rnd(p) : null;
+  return p.length ? wpick(p) : null;
 }
 let busy=false;
 function roll(which){
@@ -220,9 +263,9 @@ function roll(which){
   busy=true;
   const idx = which==null?[0,1]:[which];
   if(which==null){ // choose both fresh
-    let a=rnd(p), pb=p.filter(t=>!st.diff||t!==a);
+    let a=wpick(p), pb=p.filter(t=>!st.diff||t!==a);
     if(st.fair){const same=pb.filter(t=>t.s===a.s); if(same.length) pb=same;}
-    cur[0]=a; cur[1]=pb.length?rnd(pb):a;
+    cur[0]=a; cur[1]=pb.length?wpick(pb):a;
   } else { const t=pick(which); if(t) cur[which]=t; }
   idx.forEach(i=>$("c"+i).classList.add("spin"));
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
